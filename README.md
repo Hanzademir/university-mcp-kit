@@ -11,6 +11,10 @@
 
 **Türkçe:** Dünyadaki **herhangi bir üniversite** (İTÜ, Harvard, ODTÜ, Boğaziçi, Bilkent, Stanford vb.) için evrensel MCP sunucusu şablonu, canlı servis keşif aracı ve proje üreticisi. Sadece üniversitenin alan adını verin (`itu.edu.tr`, `harvard.edu` vb.); kamuya açık LMS, kütüphane, akademik takvim, yemekhane, katalog, harita ve duyuru adreslerini otomatik bulur ve o üniversiteye özel, **alan adı kilitli ve SAIS/OBS güvenlik duvarlı** eksiksiz bir MCP sunucusu üretir.
 
+![university-mcp-kit demo](docs/demo.gif)
+
+[Full-resolution demo video (MP4)](docs/demo.mp4)
+
 > [!IMPORTANT]
 > **Hard-Coded Read-Only SIS Security Firewall / Sabit Salt-Okunur Güvenlik Duvarı:** Every generated university MCP server includes `enforce_sis_firewall()` in code. Registration freeze (kayıt dondurma), registration cancellation (kayıt silme/iptal), course add/drop/withdraw, petition submission, and personal data edits are permanently blocked before any network request can leave your machine. CAPTCHA bypass is strictly forbidden.
 
