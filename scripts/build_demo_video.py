@@ -46,7 +46,9 @@ F_MONO = _font("consola.ttf", 16)
 F_MONO_B = _font("consolab.ttf", 18)
 
 
-def _blend(c1: tuple[int, int, int], c2: tuple[int, int, int], alpha: float) -> tuple[int, int, int]:
+def _blend(
+    c1: tuple[int, int, int], c2: tuple[int, int, int], alpha: float
+) -> tuple[int, int, int]:
     a = max(0.0, min(1.0, alpha))
     return (
         int(c1[0] * (1 - a) + c2[0] * a),
@@ -61,7 +63,9 @@ def _ease_out(t: float) -> float:
 
 
 def draw_chrome(draw: ImageDraw.ImageDraw, tab: str) -> None:
-    draw.rounded_rectangle([64, 44, W - 64, H - 44], radius=14, fill=WINDOW_BG, outline=BORDER, width=1)
+    draw.rounded_rectangle(
+        [64, 44, W - 64, H - 44], radius=14, fill=WINDOW_BG, outline=BORDER, width=1
+    )
     draw.line([64, 96, W - 64, 96], fill=BORDER, width=1)
     for x in (92, 112, 132):
         draw.ellipse([x - 5, 65, x + 5, 75], fill=(66, 72, 84))
@@ -87,7 +91,13 @@ def render_intro(t: float) -> Image.Image:
         fill=_blend(BG, TEXT_SEC, a2),
     )
 
-    pills = ["Auto-Discovery", "Domain Lock", "SIS Security Firewall", "Cursor / Claude / Antigravity", "MIT"]
+    pills = [
+        "Auto-Discovery",
+        "Domain Lock",
+        "SIS Security Firewall",
+        "Cursor / Claude / Antigravity",
+        "MIT",
+    ]
     px = 120
     for pill in pills:
         bbox = draw.textbbox((0, 0), pill, font=F_SMALL)
@@ -124,7 +134,9 @@ def render_scene(
     draw_chrome(draw, tab)
 
     typed = prompt[: max(1, int(len(prompt) * min(1.0, t / 1.3)))]
-    draw.rounded_rectangle([104, 124, W - 104, 186], radius=10, fill=SURFACE, outline=BORDER, width=1)
+    draw.rounded_rectangle(
+        [104, 124, W - 104, 186], radius=10, fill=SURFACE, outline=BORDER, width=1
+    )
     draw.text((126, 134), "PROMPT", font=_font("segoeuib.ttf", 12), fill=TEXT_MUTED)
     draw.text((126, 154), typed, font=F_BODY, fill=TEXT_PRI)
 
@@ -178,7 +190,9 @@ def render_outro(t: float) -> Image.Image:
     a2 = _ease_out(max(0.0, (t - 0.5) / 0.6))
 
     draw.rounded_rectangle([120, 196, 188, 202], radius=3, fill=ACCENT)
-    draw.text((120, 224), "2 commands for any university", font=F_HERO, fill=_blend(BG, TEXT_PRI, a))
+    draw.text(
+        (120, 224), "2 commands for any university", font=F_HERO, fill=_blend(BG, TEXT_PRI, a)
+    )
 
     draw.rounded_rectangle([120, 318, 1080, 466], radius=10, fill=SURFACE, outline=BORDER, width=1)
     cmds = [

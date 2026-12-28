@@ -94,5 +94,15 @@ def design_university_mcp(university_name: str, domain: str) -> str:
     )
 
 
-def run_server() -> None:
+def run_server(
+    *,
+    transport: str = "stdio",
+    host: str = "127.0.0.1",
+    port: int = 8765,
+) -> None:
+    if transport in {"sse", "streamable-http"}:
+        mcp.settings.host = host
+        mcp.settings.port = port
+        mcp.run(transport=transport)  # type: ignore[arg-type]
+        return
     mcp.run()

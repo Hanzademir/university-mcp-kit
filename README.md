@@ -1,7 +1,7 @@
 # university-mcp-kit
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-111827">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0-111827">
   <img alt="Universal" src="https://img.shields.io/badge/universities-Any%20University-2563eb">
   <img alt="SIS Firewall" src="https://img.shields.io/badge/SIS-Hard--Coded%20Read--Only%20Firewall-16a34a">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-475569">
@@ -34,7 +34,14 @@ uv run uni-mcp scaffold --name "Harvard University" --domain harvard.edu --scale
 uv run uni-mcp scaffold --name "Istanbul Technical University" --domain itu.edu.tr --scale tr_4 --out ./itu-mcp
 ```
 
-### 3. Or let your AI agent build it automatically (`SKILL.md` + MCP Server)
+### 3. Or run with any Local / Uncensored LLM (Ollama, LM Studio, llama.cpp, vLLM)
+```bash
+uv run uni-mcp harness --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1
+uv run uni-mcp serve --transport streamable-http --host 127.0.0.1 --port 8765
+uv run uni-mcp tools-schema
+```
+
+### 4. Or let your AI agent build it automatically (`SKILL.md` + MCP Server)
 Connect `university-mcp-kit` (`uv run uni-mcp serve`) to Cursor, Claude, or Antigravity, or load [`skills/build-university-mcp/SKILL.md`](skills/build-university-mcp/SKILL.md). Then just ask:
 > *"Discover Stanford's campus services and build a custom `stanford-mcp` server for me."*
 

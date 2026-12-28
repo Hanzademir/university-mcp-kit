@@ -110,3 +110,74 @@ def test_universal_gpa_us_and_tr_scales():
         scale="tr_4",
     )
     assert tr["semester_gpa"] == 3.71
+
+
+def test_local_llm_harness_and_schema_export():
+    from uni_mcp_kit import server
+    from uni_mcp_kit.harness import LocalLLMHarness, build_openai_tool_schemas, execute_mcp_tool
+
+    schemas = build_openai_tool_schemas(server.mcp)
+    names = {s["function"]["name"] for s in schemas}
+    assert "discover_university" in names
+    assert "scaffold_university" in names
+    assert "calculate_gpa" in names
+
+    blocked = execute_mcp_tool(
+        server.mcp,
+        "mock_write_tool",
+        {"confirm": True},
+        write_tools=frozenset({"mock_write_tool"}),
+        confirm_callback=lambda _n, _a: False,
+    )
+    assert blocked["blocked_by_harness"] is True
+
+    calls = {"n": 0}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "content": "",
+                                "tool_calls": [
+                                    {
+                                        "id": "tc1",
+                                        "type": "function",
+                                        "function": {
+                                            "name": "calculate_gpa",
+                                            "arguments": json.dumps(
+                                                {
+                                                    "courses": [
+                                                        {"code": "CS50", "credits": 4, "grade": "A"}
+                                                    ],
+                                                    "scale": "us_4",
+                                                }
+                                            ),
+                                        },
+                                    }
+                                ],
+                            }
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"role": "assistant", "content": "GPA: 4.00"}}]},
+        )
+
+    h = LocalLLMHarness(
+        server.mcp,
+        base_url="http://127.0.0.1:11434/v1",
+        model="qwen2.5:7b",
+        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    try:
+        assert "4.00" in h.ask("Calculate CS50 A GPA")
+    finally:
+        h.close()

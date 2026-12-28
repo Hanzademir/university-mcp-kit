@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "university-mcp-kit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Universal MCP server template & auto-discovery scaffold for any university (ITU, Harvard, METU, Stanford, etc.) with a built-in read-only SIS security firewall."
 readme = "README.md"
 requires-python = ">=3.11"
